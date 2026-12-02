@@ -1,0 +1,385 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080706" />
+    <title>React Concept Check | Week 11-2</title>
+
+    <style>
+      :root {
+        color-scheme: dark;
+
+        --bg-color: #080706;
+        --second-bg-color: #100e0b;
+        --card-bg: #15120e;
+
+        --text-color: #f5f0e6;
+        --main-color: #d6ad60;
+        --gold-light: #f0d18a;
+        --gold-dark: #a67c42;
+
+        --paragraph-color: #c4beb3;
+        --border-color: rgba(214, 173, 96, 0.2);
+
+        --green: #7ee0bd;
+        --red: #fda4af;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        padding: 28px 18px;
+        background:
+          radial-gradient(
+            ellipse at 50% 0%,
+            rgba(214, 173, 96, 0.09),
+            transparent 45%
+          ),
+          var(--bg-color);
+
+        color: var(--text-color);
+        font: 16px/1.6 Inter, system-ui, sans-serif;
+      }
+
+      .wrap {
+        max-width: 760px;
+        margin: auto;
+      }
+
+      a {
+        color: var(--main-color);
+        text-decoration: none;
+        transition: 0.3s ease;
+      }
+
+      a:hover {
+        color: var(--gold-light);
+      }
+
+      .back {
+        display: inline-block;
+        margin-bottom: 24px;
+        font-size: 0.95rem;
+      }
+
+      .eyebrow {
+        color: var(--main-color);
+        font-weight: 700;
+        font-size: 0.76rem;
+        letter-spacing: 0.18em;
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 7vw, 3.4rem);
+        line-height: 1.1;
+        margin: 0.3em 0;
+        color: var(--text-color);
+      }
+
+      .sub {
+        color: var(--paragraph-color);
+        margin-bottom: 25px;
+      }
+
+      .quiz {
+        display: grid;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .question {
+        padding: 22px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        transition: 0.3s ease;
+      }
+
+      .question:hover {
+        border-color: rgba(214, 173, 96, 0.45);
+        transform: translateY(-2px);
+      }
+
+      .question h2 {
+        font-size: 1.08rem;
+        margin: 0 0 16px;
+        color: var(--gold-light);
+      }
+
+      .choices {
+        display: grid;
+        gap: 10px;
+      }
+
+      .choice {
+        width: 100%;
+        text-align: left;
+
+        background: var(--second-bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
+
+        padding: 12px 14px;
+
+        color: var(--text-color);
+        font: inherit;
+        cursor: pointer;
+
+        transition: 0.3s ease;
+      }
+
+      .choice:hover:not(:disabled) {
+        border-color: var(--main-color);
+        background: rgba(214, 173, 96, 0.08);
+        color: var(--gold-light);
+        transform: translateX(4px);
+      }
+
+      .choice:disabled {
+        cursor: default;
+      }
+
+      .choice.correct {
+        border-color: var(--green);
+        background: rgba(126, 224, 189, 0.1);
+        color: var(--green);
+      }
+
+      .choice.wrong {
+        border-color: var(--red);
+        background: rgba(253, 164, 175, 0.1);
+        color: var(--red);
+      }
+
+      .feedback {
+        min-height: 24px;
+        margin: 12px 0 0;
+        color: var(--paragraph-color);
+        font-size: 0.92rem;
+      }
+
+      .scorebox {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+
+        margin-top: 24px;
+        padding: 18px 20px;
+
+        background: var(--second-bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+      }
+
+      .scorebox strong {
+        color: var(--gold-light);
+        font-size: 1.3rem;
+      }
+
+      .reset {
+        background: var(--main-color);
+        color: #080706;
+
+        border: 1px solid var(--main-color);
+        border-radius: 8px;
+
+        padding: 10px 16px;
+
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+
+        transition: 0.3s ease;
+      }
+
+      .reset:hover {
+        background: var(--gold-light);
+        border-color: var(--gold-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(214, 173, 96, 0.2);
+      }
+
+      footer {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-color);
+
+        color: var(--paragraph-color);
+        font-size: 0.88rem;
+        text-align: center;
+      }
+
+      @media (max-width: 500px) {
+        body {
+          padding: 20px 14px;
+        }
+
+        .question {
+          padding: 17px;
+        }
+
+        .scorebox {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .reset {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="wrap">
+
+      <a class="back" href="./">← Week 11-2 home</a>
+
+      <p class="eyebrow">LEARN / CHECK / REVIEW</p>
+
+      <h1>React concept check</h1>
+
+      <p class="sub">
+        Choose an answer for each question. Read the explanation, then reset to
+        try again.
+      </p>
+
+      <section class="quiz" id="quiz" aria-label="React quiz"></section>
+
+      <div class="scorebox" aria-live="polite">
+        <span>
+          Practice score: <strong id="score">0 / 3</strong>
+        </span>
+
+        <button class="reset" id="reset" type="button">
+          Try again
+        </button>
+      </div>
+
+      <footer>
+        © 2026 Enkhtsog Anand — Web Pro Submissions
+      </footer>
+
+    </main>
+
+    <script>
+      const questions = [
+        {
+          q: "What is React mainly used for?",
+          options: [
+            "Building user interfaces from reusable pieces",
+            "Writing database queries",
+            "Replacing HTML with a new browser",
+          ],
+          answer: 0,
+          why: "React helps build user interfaces by composing reusable components.",
+        },
+        {
+          q: "Which description best fits a React function component?",
+          options: [
+            "A function that returns UI, often written with JSX",
+            "A CSS selector with a return value",
+            "A special HTML attribute",
+          ],
+          answer: 0,
+          why: "A function component is a JavaScript function that describes the UI it should render.",
+        },
+        {
+          q: "How does a component typically receive information from its parent?",
+          options: [
+            "Through props",
+            "Through CSS classes",
+            "Through the browser address bar",
+          ],
+          answer: 0,
+          why: "Props are inputs passed from a parent component to a child component.",
+        },
+      ];
+
+      const root = document.querySelector("#quiz");
+
+      let score = 0;
+
+      function render() {
+        score = 0;
+
+        document.querySelector("#score").textContent = "0 / 3";
+
+        root.innerHTML = "";
+
+        questions.forEach((item, index) => {
+          const card = document.createElement("article");
+          card.className = "question";
+
+          const heading = document.createElement("h2");
+
+          heading.textContent =
+            `${String(index + 1).padStart(2, "0")} · ${item.q}`;
+
+          const choices = document.createElement("div");
+          choices.className = "choices";
+
+          const feedback = document.createElement("p");
+          feedback.className = "feedback";
+          feedback.setAttribute("aria-live", "polite");
+
+          item.options.forEach((option, i) => {
+            const button = document.createElement("button");
+
+            button.className = "choice";
+            button.type = "button";
+            button.textContent = option;
+
+            button.addEventListener("click", () => {
+
+              choices.querySelectorAll("button").forEach((b, j) => {
+                b.disabled = true;
+
+                if (j === item.answer) {
+                  b.classList.add("correct");
+                }
+              });
+
+              if (i === item.answer) {
+                score++;
+
+                feedback.textContent = "Correct. " + item.why;
+
+              } else {
+                button.classList.add("wrong");
+
+                feedback.textContent = "Not quite. " + item.why;
+              }
+
+              document.querySelector("#score").textContent =
+                `${score} / 3`;
+            });
+
+            choices.append(button);
+          });
+
+          card.append(heading, choices, feedback);
+
+          root.append(card);
+        });
+      }
+
+      document.querySelector("#reset").addEventListener("click", render);
+
+      render();
+    </script>
+  </body>
+</html>
