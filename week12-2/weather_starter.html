@@ -6,37 +6,120 @@
     <title>Homework 01 — Weather Starter</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <main class="page">
       <a class="back" href="./">← Week 12-2 home</a>
+
       <section class="card">
         <p class="eyebrow">HOMEWORK 01</p>
+
         <h1>Weather starter</h1>
+
         <p class="lead">
-          Fetch current conditions for a sample location using Open-Meteo.
+          Fetch current conditions for any location using Open-Meteo.
         </p>
+
+        <div class="location-inputs">
+
+          <label for="latitude">Latitude</label>
+          <input
+            type="number"
+            id="latitude"
+            placeholder="e.g. 37.57"
+            step="any"
+          />
+
+          <label for="longitude">Longitude</label>
+          <input
+            type="number"
+            id="longitude"
+            placeholder="e.g. 126.98"
+            step="any"
+          />
+
+          <button id="searchBtn">Get Weather</button>
+
+        </div>
+
         <div id="result" class="result" aria-live="polite">
           Loading weather…
         </div>
+
       </section>
-      <footer>© 2026 Enkhtsog Anand — Web Pro Submissions</footer>
+
+      <footer>
+        © 2026 Enkhtsog Anand — Web Pro Submissions
+      </footer>
     </main>
+
     <script>
       const out = document.querySelector("#result");
+
+      const latitudeInput = document.querySelector("#latitude");
+      const longitudeInput = document.querySelector("#longitude");
+      const searchBtn = document.querySelector("#searchBtn");
+
       async function loadWeather() {
+
+        const latitude = Number(latitudeInput.value);
+        const longitude = Number(longitudeInput.value);
+
+        if (
+          latitudeInput.value.trim() === "" ||
+          longitudeInput.value.trim() === "" ||
+          !Number.isFinite(latitude) ||
+          !Number.isFinite(longitude) ||
+          latitude < -90 ||
+          latitude > 90 ||
+          longitude < -180 ||
+          longitude > 180
+        ) {
+          out.textContent =
+            "Please enter valid coordinates (Latitude: -90 to 90, Longitude: -180 to 180).";
+
+          out.classList.add("error");
+          return;
+        }
+
+        out.classList.remove("error");
+        out.textContent = "Loading weather...";
+
         try {
-          const r = await fetch(
-            "https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,wind_speed_10m",
-          );
-          if (!r.ok) throw Error("Weather service unavailable.");
+
+          const url =
+            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m`;
+
+          const r = await fetch(url);
+
+          if (!r.ok) {
+            throw Error("Weather service unavailable.");
+          }
+
           const data = await r.json();
-          out.textContent = `Seoul · ${Math.round(data.current.temperature_2m)}${data.current_units.temperature_2m} · Wind ${data.current.wind_speed_10m}${data.current_units.wind_speed_10m}`;
+
+          out.textContent =
+            `Location (${latitude}, ${longitude}) · ` +
+            `${Math.round(data.current.temperature_2m)}` +
+            `${data.current_units.temperature_2m} · Wind ` +
+            `${data.current.wind_speed_10m}` +
+            `${data.current_units.wind_speed_10m}`;
+
         } catch (e) {
+
           out.textContent = e.message;
           out.classList.add("error");
+
         }
       }
+
+      searchBtn.addEventListener("click", loadWeather);
+
+      latitudeInput.value = "37.57";
+      longitudeInput.value = "126.98";
+
       loadWeather();
+
     </script>
   </body>
 </html>
