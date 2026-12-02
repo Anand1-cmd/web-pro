@@ -1,0 +1,286 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080706" />
+    <title>Student Profile Card | Week 11-2</title>
+
+    <style>
+      :root {
+        color-scheme: dark;
+
+        --bg-color: #080706;
+        --second-bg-color: #100e0b;
+        --card-bg: #15120e;
+
+        --text-color: #f5f0e6;
+        --main-color: #d6ad60;
+        --gold-light: #f0d18a;
+        --gold-dark: #a67c42;
+
+        --paragraph-color: #c4beb3;
+        --border-color: rgba(214, 173, 96, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        padding: 24px;
+
+        background:
+          radial-gradient(
+            circle at 50% 15%,
+            rgba(214, 173, 96, 0.12),
+            transparent 38%
+          ),
+          var(--bg-color);
+
+        color: var(--text-color);
+
+        font: 16px/1.6 Inter, system-ui, sans-serif;
+
+        display: grid;
+        place-items: center;
+      }
+
+      .wrap {
+        width: min(720px, 100%);
+      }
+
+
+      a {
+        color: var(--main-color);
+        text-decoration: none;
+        transition: 0.3s ease;
+      }
+
+      a:hover {
+        color: var(--gold-light);
+      }
+
+      .back {
+        display: inline-block;
+        margin-bottom: 24px;
+      }
+
+
+      .card {
+        border: 1px solid var(--border-color);
+
+        background: linear-gradient(
+          145deg,
+          rgba(21, 18, 14, 0.98),
+          rgba(16, 14, 11, 0.98)
+        );
+
+        border-radius: 20px;
+
+        padding: clamp(24px, 6vw, 48px);
+
+        box-shadow:
+          0 24px 80px rgba(0, 0, 0, 0.45),
+          0 0 25px rgba(214, 173, 96, 0.04);
+
+        transition: 0.3s ease;
+      }
+
+      .card:hover {
+        border-color: rgba(214, 173, 96, 0.4);
+      }
+
+      .tag {
+        color: var(--main-color);
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.16em;
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin: 24px 0 32px;
+      }
+
+      .avatar {
+        height: 92px;
+        width: 92px;
+        flex-shrink: 0;
+
+        border-radius: 24px;
+
+        display: grid;
+        place-items: center;
+
+        background: linear-gradient(
+          135deg,
+          var(--gold-dark),
+          var(--gold-light)
+        );
+
+        font-size: 2rem;
+        font-weight: 800;
+
+        color: #080706;
+
+        box-shadow:
+          0 5px 20px rgba(214, 173, 96, 0.18);
+      }
+
+      .profile h1 {
+        margin: 0;
+
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+        line-height: 1.15;
+
+        color: var(--text-color);
+      }
+
+      .profile p {
+        margin: 7px 0 0;
+        color: var(--paragraph-color);
+      }
+
+
+      dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0;
+      }
+
+      .detail {
+        padding: 16px;
+
+        background: var(--second-bg-color);
+
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+
+        transition: 0.3s ease;
+      }
+
+      .detail:hover {
+        border-color: rgba(214, 173, 96, 0.5);
+        transform: translateY(-2px);
+      }
+
+      dt {
+        font-size: 0.72rem;
+
+        color: var(--main-color);
+
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+
+        font-weight: 700;
+      }
+
+      dd {
+        margin: 5px 0 0;
+
+        font-weight: 650;
+        color: var(--gold-light);
+      }
+
+
+      footer {
+        margin-top: 22px;
+        padding-top: 16px;
+
+        border-top: 1px solid var(--border-color);
+
+        color: var(--paragraph-color);
+        font-size: 0.88rem;
+      }
+      @media (max-width: 500px) {
+        body {
+          padding: 18px 14px;
+        }
+
+        .profile {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        dl {
+          grid-template-columns: 1fr;
+        }
+
+        .avatar {
+          height: 82px;
+          width: 82px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="wrap">
+
+      <a class="back" href="./">← Week 11-2 home</a>
+
+      <article class="card">
+
+        <span class="tag">
+          COMPONENT EXERCISE / PROFILE
+        </span>
+
+        <div class="profile">
+
+          <div class="avatar" aria-hidden="true">
+            EA
+          </div>
+
+          <div>
+            <h1>Enkhtsog Anand</h1>
+            <p>Computer Engineering student</p>
+          </div>
+
+        </div>
+
+        <dl>
+
+          <div class="detail">
+            <dt>Student ID</dt>
+            <dd>202539455</dd>
+          </div>
+
+          <div class="detail">
+            <dt>Major</dt>
+            <dd>Computer Engineering</dd>
+          </div>
+
+          <div class="detail">
+            <dt>Component idea</dt>
+            <dd>Reusable profile card</dd>
+          </div>
+
+          <div class="detail">
+            <dt>Course</dt>
+            <dd>Web Programming</dd>
+          </div>
+
+        </dl>
+
+      </article>
+
+      <footer>
+        This profile view demonstrates how one component can receive values
+        and present them consistently.
+      </footer>
+
+    </main>
+  </body>
+</html>
