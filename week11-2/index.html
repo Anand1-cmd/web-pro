@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080706" />
+    <meta name="description" content="Week 11 React practice collection." />
+
+    <title>Week 11-2 | React Practice Studio</title>
+
+    <style>
+      :root {
+        color-scheme: dark;
+
+        --bg-color: #080706;
+        --second-bg-color: #100e0b;
+        --card-bg: #15120e;
+
+        --text-color: #f5f0e6;
+        --main-color: #d6ad60;
+        --gold-light: #f0d18a;
+        --gold-dark: #a67c42;
+
+        --paragraph-color: #c4beb3;
+        --border-color: rgba(214, 173, 96, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+
+        background:
+          radial-gradient(
+            ellipse at 12% 0%,
+            rgba(214, 173, 96, 0.1),
+            transparent 38%
+          ),
+          var(--bg-color);
+
+        color: var(--text-color);
+
+        font:
+          16px/1.6 Inter,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+
+        padding: 32px 20px;
+      }
+
+      .wrap {
+        max-width: 1000px;
+        margin: auto;
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+
+        padding: 14px 0 24px;
+
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .brand {
+        color: var(--text-color);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+      }
+
+      .brand span {
+        color: var(--main-color);
+      }
+
+      nav {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+
+      a {
+        color: var(--main-color);
+        text-decoration: none;
+        transition: 0.3s ease;
+      }
+
+      a:hover {
+        color: var(--gold-light);
+      }
+
+      .hero {
+        padding: 72px 0 42px;
+      }
+
+      .eyebrow {
+        color: var(--main-color);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 7vw, 5rem);
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+        margin: 14px 0 18px;
+        color: var(--text-color);
+      }
+
+      .hero h1 span {
+        color: var(--main-color);
+      }
+
+      .intro {
+        max-width: 660px;
+        color: var(--paragraph-color);
+        font-size: 1.1rem;
+      }
+
+      .identity {
+        margin-top: 26px;
+        color: var(--paragraph-color);
+        font-size: 0.84rem;
+        letter-spacing: 0.08em;
+      }
+
+      .identity strong {
+        color: var(--gold-light);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: linear-gradient(
+          145deg,
+          rgba(21, 18, 14, 0.98),
+          rgba(16, 14, 11, 0.98)
+        );
+
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+
+        padding: 24px;
+
+        display: flex;
+        flex-direction: column;
+
+        min-height: 245px;
+
+        transition: 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(214, 173, 96, 0.6);
+
+        box-shadow:
+          0 10px 30px rgba(0, 0, 0, 0.3),
+          0 0 18px rgba(214, 173, 96, 0.07);
+      }
+
+      .num {
+        color: var(--main-color);
+        font-size: 0.76rem;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+      }
+
+      .card h2 {
+        margin: 14px 0 8px;
+        font-size: 1.3rem;
+        color: var(--gold-light);
+      }
+
+      .card p {
+        color: var(--paragraph-color);
+        margin-bottom: 24px;
+        font-size: 0.95rem;
+      }
+
+      .button {
+        margin-top: auto;
+
+        display: inline-flex;
+        align-self: flex-start;
+
+        border-radius: 8px;
+        padding: 10px 16px;
+
+        background: var(--main-color);
+        border: 1px solid var(--main-color);
+
+        color: var(--bg-color);
+        font-weight: 700;
+
+        transition: 0.3s ease;
+      }
+
+      .button:hover {
+        background: var(--gold-light);
+        border-color: var(--gold-light);
+        color: var(--bg-color);
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 4px 15px rgba(214, 173, 96, 0.2);
+
+        text-decoration: none;
+      }
+
+      footer {
+        border-top: 1px solid var(--border-color);
+
+        margin-top: 36px;
+        padding: 22px 0;
+
+        color: var(--paragraph-color);
+        font-size: 0.88rem;
+
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 18px 14px;
+        }
+
+        .top {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .hero {
+          padding-top: 45px;
+        }
+
+        .card {
+          min-height: 220px;
+        }
+
+        footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./"> ENKHTSOG ANAND <span>/ PRACTICE</span> </a>
+
+        <nav aria-label="Main navigation">
+          <a href="../">Portfolio home</a>
+          <a href="#exercises">Exercises</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">WEB PROGRAMMING · WEEK 11-2</p>
+
+          <h1>
+            REACT<br />
+            <span>PRACTICE STUDIO</span>
+          </h1>
+
+          <p class="intro">
+            Practice React fundamentals through interactive exercises. Explore
+            reusable components, props, state, and events with hands-on
+            activities.
+          </p>
+
+          <p class="identity">
+            <strong>ENKHTSOG ANAND</strong>
+            &nbsp;·&nbsp; 202539455 &nbsp;·&nbsp; COMPUTER ENGINEERING
+          </p>
+        </section>
+
+        <section id="exercises" class="grid" aria-label="Practice activities">
+          <article class="card">
+            <span class="num"> 01 / COMPONENT PROPS </span>
+
+            <h2>Student profile card</h2>
+
+            <p>
+              See how a reusable card can display student details passed in as
+              properties.
+            </p>
+
+            <a class="button" href="student-card.html"> Open profile card ↗ </a>
+          </article>
+
+          <article class="card">
+            <span class="num"> 02 / FOUNDATIONS </span>
+
+            <h2>React concept check</h2>
+
+            <p>
+              Answer three short questions about React, components, and props,
+              with feedback after each choice.
+            </p>
+
+            <a class="button" href="concept-check.html">
+              Start concept check ↗
+            </a>
+          </article>
+
+          <article class="card">
+            <span class="num"> 03 / STATE &amp; EVENTS </span>
+
+            <h2>Interactive exercises</h2>
+
+            <p>
+              Experiment with counters, controlled inputs, lists, a form, and
+              browser storage.
+            </p>
+
+            <a class="button" href="state-events.html"> Open the lab ↗ </a>
+          </article>
+        </section>
+      </main>
+
+      <footer>
+        <span> Enkhtsog Anand · Week 11-2 </span>
+
+        <a href="../"> Back to Web Pro ↗ </a>
+      </footer>
+    </div>
+  </body>
+</html>
