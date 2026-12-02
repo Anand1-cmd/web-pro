@@ -88,9 +88,9 @@
       function render() {
         const path = location.hash.slice(1) || "/",
           parts = path.split("/").filter(Boolean);
-        document.querySelector("#address").textContent = "murun.dev" + path;
+        document.querySelector("#address").textContent = "anand.dev" + path;
         document.querySelector("#nav").innerHTML =
-          `<span class="brand">Murun · Portfolio</span>${[
+          `<span class="brand">Anand · Portfolio</span>${[
             ["/", "Home"],
             ["/about", "About"],
             ["/projects", "Projects"],
@@ -100,7 +100,7 @@
         const view = document.querySelector("#view");
         if (path === "/")
           view.innerHTML =
-            '<section class="hero"><p class="eyebrow">WEB DEVELOPER · STUDENT</p><h2>Hi, I’m Murun.</h2><p class="muted">I build thoughtful, responsive web experiences while learning modern frontend development.</p>' +
+            '<section class="hero"><p class="eyebrow">WEB DEVELOPER · STUDENT</p><h2>Hi, I’m Anand.</h2><p class="muted">I build thoughtful, responsive web experiences while learning modern frontend development.</p>' +
             link("/projects", "Explore projects →", "button") +
             '</section><div class="cards"><article class="mini-card"><strong>3</strong><p class="muted">Featured projects</p></article><article class="mini-card"><strong>4</strong><p class="muted">Core technologies</p></article></div>';
         else if (path === "/about")
