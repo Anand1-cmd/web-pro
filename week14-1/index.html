@@ -1,254 +1,439 @@
-
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080706">
-  <meta name="description" content="Week 14 Monday API Integration with React exercises.">
-  <title>Week 14 | API Integration with React</title>
-  <link rel="stylesheet" href="../week13-2/style.css">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<body>
-  <main class="wrap page">
+    <title>Week 14 | API Integration Lab</title>
 
-    <a class="back" href="../week13-2/index.html">
-      ← Previous week
-    </a>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
 
-    <p class="eyebrow">WEB PROGRAMMING · WEEK 14 ·</p>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">WebPro<span>.</span></a>
 
-    <h1>API Integration with React</h1>
+        <nav>
+          <a href="#challenge">Challenge</a>
+          <a href="#exercise1">Exercise 1</a>
+          <a href="#exercise2">Exercise 2</a>
+          <a href="#exercise3">Exercise 3</a>
+          <a href="#exercise4">Exercise 4</a>
+        </nav>
 
-    <p class="lead">
-      Practice fetching API data, handling asynchronous operations,
-      managing errors, and understanding JSON responses in React.
-    </p>
-
-    <section class="demo">
-      <h2>Completed Exercises</h2>
-
-      <div class="grid">
-
-        <a class="card" href="#exercise1">
-          <span class="tag">EXERCISE 01</span>
-          <h3>Async useEffect</h3>
-          <p>Understand why useEffect cannot directly be async.</p>
-        </a>
-
-        <a class="card" href="#exercise2">
-          <span class="tag">EXERCISE 02</span>
-          <h3>Fetch Post #1</h3>
-          <p>Create a component that fetches a post from JSONPlaceholder.</p>
-        </a>
-
-        <a class="card" href="#exercise3">
-          <span class="tag">EXERCISE 03</span>
-          <h3>JSON Parsing</h3>
-          <p>Compare JSON.parse() and response.json().</p>
-        </a>
-
-        <a class="card" href="#exercise4">
-          <span class="tag">EXERCISE 04</span>
-          <h3>Response Checking</h3>
-          <p>Check HTTP status codes and content types.</p>
-        </a>
-
+        <span class="week-label">WEEK 14</span>
       </div>
-    </section>
+    </header>
 
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">WEB PROGRAMMING · REACT</span>
 
-    <section class="panel" id="exercise1">
+          <h1>
+            API Integration
+            <span>Lab.</span>
+          </h1>
 
-      <span class="tag">EXERCISE 01</span>
+          <p>
+            Practice working with APIs, asynchronous JavaScript, React
+            useEffect, HTTP responses, and data parsing through interactive
+            exercises.
+          </p>
 
-      <h2>Why can't useEffect itself be async?</h2>
+          <div class="hero-actions">
+            <a href="#challenge" class="btn btn-primary"> Start Learning </a>
 
-      <p>
-        The useEffect callback cannot be async because an async
-        function always returns a Promise.
-      </p>
+            <a href="#exercise1" class="btn btn-outline"> Explore Exercises </a>
+          </div>
+        </div>
 
-      <p>
-        React expects useEffect to return either:
-      </p>
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <span class="status-dot"></span>
+            <span>LEARNING MODULE</span>
+          </div>
 
-      <ul>
-        <li>Nothing (undefined).</li>
-        <li>A cleanup function.</li>
-      </ul>
+          <div class="hero-card-number">04</div>
 
-      <p>
-        If we make useEffect async, it returns a Promise instead
-        of a cleanup function. This prevents React from handling
-        the effect cleanup correctly.
-      </p>
+          <h3>Core Exercises</h3>
 
-      <div class="callout">
-        <strong>Solution:</strong>
-        Create an async function inside useEffect and call it.
-      </div>
+          <p>Learn how to fetch, process, and handle external API data.</p>
 
-      <h3>Correct Example</h3>
+          <div class="hero-card-bottom">
+            <span>React</span>
+            <span>JavaScript</span>
+            <span>REST API</span>
+          </div>
+        </div>
+      </section>
 
-      <pre><code>useEffect(() => {
-  const fetchData = async () => {
-    try {
-      const response = await fetch(
-        "https://jsonplaceholder.typicode.com/posts"
-      );
+      <section class="section overview">
+        <div class="section-heading">
+          <span class="eyebrow">OVERVIEW</span>
+          <h2>What you'll <span>learn</span></h2>
+          <p>
+            Four practical exercises covering important concepts in API
+            integration and asynchronous programming.
+          </p>
+        </div>
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch data");
-      }
+        <div class="overview-grid">
+          <article class="overview-card">
+            <span class="card-number">01</span>
+            <h3>useEffect</h3>
+            <p>Understand asynchronous effects and cleanup functions.</p>
+          </article>
 
-      const data = await response.json();
-      console.log(data);
+          <article class="overview-card">
+            <span class="card-number">02</span>
+            <h3>API Fetching</h3>
+            <p>Fetch external data and manage loading and error states.</p>
+          </article>
 
-    } catch (error) {
-      console.error(error.message);
-    }
-  };
+          <article class="overview-card">
+            <span class="card-number">03</span>
+            <h3>JSON Parsing</h3>
+            <p>Compare JSON.parse() with response.json().</p>
+          </article>
+
+          <article class="overview-card">
+            <span class="card-number">04</span>
+            <h3>HTTP Responses</h3>
+            <p>Check response status and content type correctly.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="challenge">
+        <div class="section-heading">
+          <span class="eyebrow">PRACTICAL CHALLENGE</span>
+          <h2>GitHub Repository <span>Explorer</span></h2>
+          <p>
+            Search for a GitHub username and retrieve their recently updated
+            public repositories.
+          </p>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <span class="exercise-tag">CHALLENGE 01</span>
+              <h3>Explore GitHub Repositories</h3>
+            </div>
+
+            <span class="live-indicator">LIVE API</span>
+          </div>
+
+          <p class="description">
+            Enter a GitHub username to retrieve up to 10 public repositories,
+            sorted by their latest update.
+          </p>
+
+          <div class="input-group">
+            <label for="githubUsername">GitHub Username</label>
+
+            <div class="input-row">
+              <input
+                type="text"
+                id="githubUsername"
+                placeholder="e.g. octocat"
+                autocomplete="off"
+              />
+
+              <button class="btn btn-primary" id="searchGithub">
+                Search Repositories
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <label for="languageFilter">Filter by language</label>
+
+            <select id="languageFilter">
+              <option value="all">All Languages</option>
+            </select>
+          </div>
+
+          <div id="githubStatus" class="status-message">
+            Enter a GitHub username to get started.
+          </div>
+
+          <div id="githubResults" class="repo-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="exercise1">
+        <div class="section-heading">
+          <span class="eyebrow">EXERCISE 01</span>
+          <h2>Understanding <span>useEffect</span></h2>
+          <p>
+            Learn why an async function should not be passed directly to the
+            useEffect callback.
+          </p>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <span class="exercise-tag">CONCEPT</span>
+              <h3>Why can't useEffect be async?</h3>
+            </div>
+          </div>
+
+          <p class="description">
+            The useEffect callback is expected to return either nothing or a
+            cleanup function. An async function always returns a Promise, which
+            is not a valid cleanup return value.
+          </p>
+
+          <div class="code-comparison">
+            <div class="code-panel">
+              <div class="code-panel-heading">
+                <span class="dot red"></span>
+                <span>Incorrect Approach</span>
+              </div>
+
+              <pre><code>useEffect(async () => {
+  const response = await fetch(
+    "https://jsonplaceholder.typicode.com/posts/1"
+  );
+
+  const data = await response.json();
+  console.log(data);
+}, []);</code></pre>
+
+              <div class="code-note error-note">
+                <strong>Problem:</strong>
+                The async callback returns a Promise instead of a cleanup
+                function.
+              </div>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-panel-heading">
+                <span class="dot green"></span>
+                <span>Correct Approach</span>
+              </div>
+
+              <pre><code>useEffect(() => {
+  async function fetchData() {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/posts/1"
+    );
+
+    const data = await response.json();
+    console.log(data);
+  }
 
   fetchData();
 }, []);</code></pre>
 
-    </section>
+              <div class="code-note success-note">
+                <strong>Solution:</strong>
+                Keep the effect synchronous and define the async function inside
+                it.
+              </div>
+            </div>
+          </div>
 
+          <div class="interactive-demo">
+            <div class="demo-heading">
+              <div>
+                <span class="exercise-tag">INTERACTIVE DEMO</span>
+                <h3>Component Lifecycle Simulator</h3>
+              </div>
 
-    <section class="panel" id="exercise2">
+              <span id="lifecycleStatus" class="status-badge"> Unmounted </span>
+            </div>
 
-      <span class="tag">EXERCISE 02</span>
+            <p class="description">
+              Mount the component to start a simulated effect. Unmount it to run
+              the cleanup function.
+            </p>
 
-      <h2>Fetch Post #1 from JSONPlaceholder</h2>
+            <div class="button-group">
+              <button class="btn btn-primary" id="mountComponent">
+                Mount Component
+              </button>
 
-      <p>
-        Create a React component that fetches post number 1
-        when the component mounts.
-      </p>
+              <button class="btn btn-outline" id="unmountComponent">
+                Unmount Component
+              </button>
+            </div>
 
-      <p>The component must:</p>
+            <div class="demo-output" id="lifecycleOutput">
+              Component is currently unmounted.
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <ul>
-        <li>Use useState to store the post.</li>
-        <li>Use useEffect to fetch the data.</li>
-        <li>Display a loading message.</li>
-        <li>Display an error message if the request fails.</li>
-        <li>Display the post title when successful.</li>
-        <li>Use AbortController for cleanup.</li>
-      </ul>
+      <section class="section" id="exercise2">
+        <div class="section-heading">
+          <span class="eyebrow">EXERCISE 02</span>
+          <h2>Fetching Data with <span>useEffect</span></h2>
+          <p>
+            Retrieve a post from JSONPlaceholder and display the returned
+            information.
+          </p>
+        </div>
 
-      <h3>PostDetail.jsx</h3>
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <span class="exercise-tag">API INTEGRATION</span>
+              <h3>Post Detail Fetcher</h3>
+            </div>
 
-      <pre><code>import { useState, useEffect } from "react";
+            <span class="live-indicator">JSONPLACEHOLDER</span>
+          </div>
 
-function PostDetail() {
+          <p class="description">
+            Select a post ID between 1 and 100. The application will fetch the
+            corresponding post using the Fetch API.
+          </p>
 
+          <div class="input-group">
+            <label for="postId">Post ID</label>
+
+            <div class="input-row">
+              <input type="number" id="postId" min="1" max="100" value="1" />
+
+              <button class="btn btn-primary" id="fetchPost">Fetch Post</button>
+            </div>
+          </div>
+
+          <div id="postStatus" class="status-message">
+            Ready to fetch a post.
+          </div>
+
+          <article class="post-result" id="postResult">
+            <div class="empty-state">
+              <span class="empty-icon">01</span>
+              <h3>No post loaded</h3>
+              <p>Click Fetch Post to retrieve data from the API.</p>
+            </div>
+          </article>
+
+          <div class="code-panel">
+            <div class="code-panel-heading">
+              <span>React Implementation</span>
+            </div>
+
+            <pre><code>import { useEffect, useState } from "react";
+
+function PostDetail({ postId }) {
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-
     const controller = new AbortController();
 
-    const fetchPost = async () => {
-
+    async function fetchPost() {
       try {
+        setLoading(true);
+        setError(null);
+
         const response = await fetch(
-          "https://jsonplaceholder.typicode.com/posts/1",
+          `https://jsonplaceholder.typicode.com/posts/${postId}`,
           { signal: controller.signal }
         );
 
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          throw new Error("Failed to fetch post");
         }
 
         const data = await response.json();
-
         setPost(data);
 
       } catch (err) {
-
         if (err.name !== "AbortError") {
           setError(err.message);
         }
-
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
         }
       }
-    };
+    }
 
     fetchPost();
 
     return () => controller.abort();
 
-  }, []);
+  }, [postId]);
 
-  if (loading) {
-    return &lt;p&gt;Loading post...&lt;/p&gt;;
-  }
-
-  if (error) {
-    return &lt;p&gt;Error: {error}&lt;/p&gt;;
-  }
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
 
   return (
-    &lt;div&gt;
-      &lt;h2&gt;{post.title}&lt;/h2&gt;
-      &lt;p&gt;{post.body}&lt;/p&gt;
-    &lt;/div&gt;
+    <article>
+      <h2>{post.title}</h2>
+      <p>{post.body}</p>
+    </article>
   );
-}
+}</code></pre>
+          </div>
 
-export default PostDetail;</code></pre>
+          <div class="code-note info-note">
+            <strong>Important:</strong>
+            AbortController cancels an outdated request when the component
+            unmounts or the post ID changes.
+          </div>
+        </div>
+      </section>
 
-      <div class="callout">
-        <strong>API URL:</strong>
-        <a href="https://jsonplaceholder.typicode.com/posts/1">
-          JSONPlaceholder Post #1
-        </a>
-      </div>
+      <section class="section" id="exercise3">
+        <div class="section-heading">
+          <span class="eyebrow">EXERCISE 03</span>
+          <h2>JSON.parse() vs <span>response.json()</span></h2>
+          <p>
+            Understand the difference between parsing a JSON string and reading
+            JSON data from an HTTP response.
+          </p>
+        </div>
 
-    </section>
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <span class="exercise-tag">DATA PARSING</span>
+              <h3>Compare JSON Parsing Methods</h3>
+            </div>
+          </div>
 
+          <div class="comparison-grid">
+            <div class="comparison-item">
+              <h3>JSON.parse()</h3>
 
-    <section class="panel" id="exercise3">
+              <p>
+                Converts a JSON-formatted string into a JavaScript object. It
+                does not make an HTTP request.
+              </p>
 
-      <span class="tag">EXERCISE 03</span>
-
-      <h2>JSON.parse(text) vs response.json()</h2>
-
-      <p>
-        Both methods convert JSON data into JavaScript objects,
-        but they work differently.
-      </p>
-
-      <h3>1. JSON.parse(text)</h3>
-
-      <p>
-        JSON.parse() takes a JSON string that already exists
-        in memory and converts it into a JavaScript value.
-      </p>
-
-      <pre><code>const text = '{"name":"Anand","age":20}';
+              <pre><code>const text = '{"name":"Anand"}';
 
 const data = JSON.parse(text);
 
 console.log(data.name);
 // Anand</code></pre>
 
-      <h3>2. response.json()</h3>
+              <button class="btn btn-primary" id="testJsonParse">
+                Test JSON.parse()
+              </button>
+            </div>
 
-      <p>
-        response.json() reads the response body from a Fetch API
-        request, parses the JSON data and returns a Promise.
-      </p>
+            <div class="comparison-item">
+              <h3>response.json()</h3>
 
-      <pre><code>const response = await fetch(
+              <p>
+                Reads the body of a Fetch API response and parses its JSON
+                content asynchronously.
+              </p>
+
+              <pre><code>const response = await fetch(
   "https://jsonplaceholder.typicode.com/posts/1"
 );
 
@@ -256,151 +441,207 @@ const data = await response.json();
 
 console.log(data.title);</code></pre>
 
-      <h3>Comparison</h3>
+              <button class="btn btn-primary" id="testResponseJson">
+                Test response.json()
+              </button>
+            </div>
+          </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>JSON.parse()</th>
-            <th>response.json()</th>
-          </tr>
-        </thead>
+          <div class="demo-output" id="jsonOutput">
+            Select a method above to see the result.
+          </div>
 
-        <tbody>
-          <tr>
-            <td>Parses an existing string.</td>
-            <td>Reads and parses a Fetch response body.</td>
-          </tr>
+          <div class="divider"></div>
 
-          <tr>
-            <td>Synchronous.</td>
-            <td>Asynchronous (returns a Promise).</td>
-          </tr>
+          <div class="interactive-demo">
+            <span class="exercise-tag">EXTRA EXPERIMENT</span>
+            <h3>Can you read a response body twice?</h3>
 
-          <tr>
-            <td>Uses a string as input.</td>
-            <td>Uses a Response object.</td>
-          </tr>
-        </tbody>
-      </table>
+            <p class="description">
+              Try reading the same response body twice. The Fetch API response
+              body can normally only be consumed once.
+            </p>
 
-      <div class="callout">
-        <strong>Conclusion:</strong>
-        Use await response.json() when working with fetch().
-        Use JSON.parse() when you already have a JSON string.
+            <button class="btn btn-outline" id="testReadTwice">
+              Test Reading Twice
+            </button>
+
+            <div class="demo-output" id="readTwiceOutput">
+              Waiting for your test.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="exercise4">
+        <div class="section-heading">
+          <span class="eyebrow">EXERCISE 04</span>
+          <h2>Checking HTTP <span>Responses</span></h2>
+          <p>
+            Learn how to check HTTP status codes and content types before
+            processing API response data.
+          </p>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <span class="exercise-tag">ERROR HANDLING</span>
+              <h3>HTTP Status & Content-Type Checker</h3>
+            </div>
+          </div>
+
+          <p class="description">
+            A successful Fetch request does not necessarily mean the server
+            returned a successful HTTP status. Check response.ok and the
+            Content-Type header.
+          </p>
+
+          <div class="code-panel">
+            <div class="code-panel-heading">
+              <span>Recommended Implementation</span>
+            </div>
+
+            <pre><code>async function inspectResponse(response) {
+  if (!response.ok) {
+    throw new Error(
+      `HTTP Error: ${response.status}`
+    );
+  }
+
+  const contentType =
+    response.headers.get("content-type");
+
+  if (contentType?.includes("application/json")) {
+    return await response.json();
+  }
+
+  return await response.text();
+}</code></pre>
+          </div>
+
+          <div class="interactive-demo">
+            <span class="exercise-tag">INTERACTIVE TESTING</span>
+            <h3>Test Different HTTP Responses</h3>
+
+            <p class="description">
+              Choose a response type to see how the application handles
+              different status codes and content types.
+            </p>
+
+            <div class="button-group">
+              <button class="btn btn-primary" id="test200">
+                JSON · 200 OK
+              </button>
+
+              <button class="btn btn-outline" id="test404">
+                JSON · 404 Not Found
+              </button>
+
+              <button class="btn btn-outline" id="testText">
+                Plain Text · 200 OK
+              </button>
+            </div>
+
+            <div class="demo-output" id="httpOutput">
+              Select a response to begin testing.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section summary-section">
+        <div class="section-heading">
+          <span class="eyebrow">FINAL REVIEW</span>
+          <h2>What we <span>learned</span></h2>
+          <p>Key concepts covered in this API Integration Lab.</p>
+        </div>
+
+        <div class="content-card">
+          <div class="summary-list">
+            <div class="summary-item">
+              <span class="summary-check">01</span>
+              <div>
+                <h3>useEffect and Async Functions</h3>
+                <p>
+                  Keep the useEffect callback synchronous and define async
+                  functions inside it.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-item">
+              <span class="summary-check">02</span>
+              <div>
+                <h3>Fetching External Data</h3>
+                <p>
+                  Use fetch(), handle loading and error states, and cancel
+                  outdated requests.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-item">
+              <span class="summary-check">03</span>
+              <div>
+                <h3>JSON Parsing</h3>
+                <p>
+                  JSON.parse() parses strings, while response.json() reads and
+                  parses an HTTP response body.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-item">
+              <span class="summary-check">04</span>
+              <div>
+                <h3>HTTP Response Validation</h3>
+                <p>
+                  Check response.ok, status codes, and content type before
+                  processing response data.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="activity">
+        <div class="section-heading">
+          <span class="eyebrow">DEVELOPER TOOLS</span>
+          <h2>Activity <span>Log</span></h2>
+          <p>Track the actions and results of your interactive exercises.</p>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <h3>Console Activity</h3>
+
+            <button class="btn btn-outline btn-small" id="clearLog">
+              Clear Log
+            </button>
+          </div>
+
+          <div class="activity-log" id="activityLog">
+            <div class="log-entry">
+              <span class="log-time">SYSTEM</span>
+              <span>API Integration Lab initialized.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <a href="#" class="logo">WebPro<span>.</span></a>
+
+        <p>Week 14 · API Integration Lab</p>
+
+        <span>Built for learning and practice.</span>
       </div>
-
-    </section>
-
-
-    <section class="panel" id="exercise4">
-
-      <span class="tag">EXERCISE 04</span>
-
-      <h2>Check HTTP Status and Content-Type</h2>
-
-      <p>
-        If a fetch request succeeds with HTTP 200 but the data
-        looks incorrect, we can inspect the response status
-        and content type.
-      </p>
-
-      <h3>Solution</h3>
-
-      <pre><code>const response = await fetch("/api/data");
-
-// Check HTTP status
-console.log(response.status);
-
-// Check response content type
-console.log(
-  response.headers.get("content-type")
-);
-
-// Check whether request succeeded
-if (!response.ok) {
-  throw new Error(
-    `HTTP error: ${response.status}`
-  );
-}
-
-// Check whether server returned JSON
-const contentType =
-  response.headers.get("content-type");
-
-if (!contentType?.includes("application/json")) {
-  throw new Error("Response is not JSON");
-}
-
-// Convert response into JavaScript data
-const data = await response.json();
-
-console.log(data);</code></pre>
-
-      <h3>Important Properties</h3>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td><code>response.status</code></td>
-            <td>Returns the HTTP status code.</td>
-          </tr>
-
-          <tr>
-            <td><code>response.ok</code></td>
-            <td>True when status is between 200 and 299.</td>
-          </tr>
-
-          <tr>
-            <td><code>response.headers.get()</code></td>
-            <td>Reads a specific response header.</td>
-          </tr>
-
-          <tr>
-            <td><code>response.json()</code></td>
-            <td>Reads and parses JSON response data.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="callout">
-        <strong>Conclusion:</strong>
-        Always check response.ok and the Content-Type header
-        before processing API response data.
-      </div>
-
-    </section>
-
-    <section class="demo">
-
-      <h2>Week 14 Summary</h2>
-
-      <ul>
-        <li>Use an inner async function inside useEffect.</li>
-        <li>Use useState to manage loading, error and data.</li>
-        <li>Use AbortController to cancel unfinished requests.</li>
-        <li>Use response.json() to parse Fetch API responses.</li>
-        <li>Check response.ok and response.status.</li>
-        <li>Check Content-Type before parsing JSON.</li>
-      </ul>
-
-      <p class="success">
-        All 4 exercises completed.
-      </p>
-
-    </section>
-
-    <footer>
-      Week 14 · API Integration with React · Enkhtsog Anand
     </footer>
 
-  </main>
-</body>
+    <script src="./script.js"></script>
+  </body>
 </html>
