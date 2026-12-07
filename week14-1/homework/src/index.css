@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg-color: #080706;
+  --second-bg-color: #100e0b;
+  --card-bg: #15120e;
+
+  --text-color: #f5f0e6;
+  --main-color: #d6ad60;
+  --gold-light: #f0d18a;
+  --gold-dark: #a67c42;
+
+  --paragraph-color: #c4beb3;
+  --border-color: rgba(214, 173, 96, 0.2);
+
+  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Manrope", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--main-color);
+  color: var(--bg-color);
+}
