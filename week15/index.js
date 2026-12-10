@@ -1,9 +1,14 @@
-
 const express = require("express");
 const path = require("path");
+const cors = require("cors");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
+
+app.use(cors({
+    origin: "https://anand1-cmd.github.io"
+}));
 
 app.use(express.json());
 
@@ -237,12 +242,10 @@ app.use((req, res) => {
     });
 });
 
-
 app.listen(PORT, () => {
     console.log("--------------------------------");
     console.log("WEEK 15 EXPRESS SERVER");
     console.log("--------------------------------");
-    console.log(`Server: http://localhost:${PORT}`);
-    console.log(`Dashboard: http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
     console.log("--------------------------------");
 });
