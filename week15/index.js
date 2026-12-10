@@ -7,7 +7,9 @@ const PORT = process.env.PORT || 3000;
 
 
 app.use(cors({
-    origin: "https://anand1-cmd.github.io"
+    origin: "https://anand1-cmd.github.io",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json());
