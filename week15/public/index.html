@@ -667,6 +667,7 @@ Your API responses will appear in JSON format.</pre>
 
 
         async function request(url, method = "GET", body = null, headers = {}) {
+            const API_BASE_URL = "https://week14-2-api.onrender.com";
 
             const options = {
                 method,
@@ -681,7 +682,7 @@ Your API responses will appear in JSON format.</pre>
             }
 
             try {
-                const response = await fetch(url, options);
+                const response = await fetch(`${API_BASE_URL}${url}`, options);
 
                 const text = await response.text();
 
