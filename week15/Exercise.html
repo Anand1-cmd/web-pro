@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 15 | Practice Exercises</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #080706;
+      --second-bg-color: #100e0b;
+      --card-bg: #15120e;
+
+      --text-color: #f5f0e6;
+      --main-color: #d6ad60;
+      --gold-light: #f0d18a;
+      --gold-dark: #a67c42;
+      --paragraph-color: #c4beb3;
+
+      --border-color: rgba(214, 173, 96, 0.2);
+      --gold-glow: rgba(214, 173, 96, 0.25);
+
+      --transition-smooth: 0.35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      min-width: 320px;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      background: rgba(8, 7, 6, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    .nav-label {
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--paragraph-color);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* MAIN LAYOUT */
+
+    main {
+      width: 86%;
+      max-width: 1150px;
+      margin: auto;
+      padding: 70px 0;
+    }
+
+    .hero {
+      margin-bottom: 45px;
+    }
+
+    .eyebrow {
+      color: var(--main-color);
+      font-family: "DM Mono", monospace;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--main-color);
+    }
+
+    .hero p {
+      color: var(--paragraph-color);
+      max-width: 650px;
+      font-size: 0.95rem;
+    }
+
+    .hero-line {
+      width: 65px;
+      height: 3px;
+      background: var(--main-color);
+      margin-top: 25px;
+      border-radius: 5px;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 45px 0 22px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.35rem;
+      color: var(--gold-light);
+    }
+
+    .section-heading::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--border-color);
+    }
+
+    /* EXERCISE GRID */
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .exercise {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 25px;
+      transition: var(--transition-smooth);
+    }
+
+    .exercise:hover {
+      border-color: var(--main-color);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .exercise-number {
+      display: inline-block;
+      color: var(--main-color);
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .exercise h3 {
+      font-size: 1.05rem;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .question {
+      color: var(--paragraph-color);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .answer-label {
+      color: var(--gold-light);
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .answer {
+      color: var(--paragraph-color);
+      font-size: 0.88rem;
+    }
+
+    .answer strong {
+      color: var(--text-color);
+    }
+
+    /* CODE BLOCKS */
+
+    pre {
+      background: #0b0907;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 17px;
+      margin: 15px 0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    code {
+      font-family: "DM Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+    }
+
+    .inline-code {
+      color: var(--gold-light);
+      background: rgba(214, 173, 96, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: "DM Mono", monospace;
+      font-size: 0.82rem;
+    }
+
+    /* COMPARISON TABLE */
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 450px;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      color: var(--gold-light);
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    td {
+      color: var(--paragraph-color);
+    }
+
+    td:first-child {
+      color: var(--main-color);
+      font-family: "DM Mono", monospace;
+    }
+
+    /* REVISION SECTION */
+
+    .revision {
+      background: var(--second-bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 25px;
+      margin-top: 35px;
+    }
+
+    .revision h2 {
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+    }
+
+    .revision-list {
+      list-style: none;
+    }
+
+    .revision-list li {
+      color: var(--paragraph-color);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.88rem;
+    }
+
+    .revision-list li:last-child {
+      border-bottom: none;
+    }
+
+    .revision-list li::before {
+      content: "✦";
+      color: var(--main-color);
+      margin-right: 12px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 25px 15px;
+      color: var(--paragraph-color);
+      font-family: "DM Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 700px) {
+      main {
+        width: 90%;
+        padding: 45px 0;
+      }
+
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        padding: 17px 5%;
+      }
+
+      .exercise {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="logo">WebPro.</a>
+    <span class="nav-label">Week 15 / Monday</span>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <p class="eyebrow">Express.js & REST APIs</p>
+
+      <h1>Practice <span>Exercises</span></h1>
+
+      <p>
+        Week 15 Monday Study Guide. Exercises 1–4 covering
+        Express middleware, creating API routes, request objects,
+        and middleware execution order.
+      </p>
+
+      <div class="hero-line"></div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Practice Exercises</h2>
+    </div>
+
+    <section class="exercise-grid">
+
+      <!-- EXERCISE 1 -->
+
+      <article class="exercise">
+        <span class="exercise-number">EXERCISE 01</span>
+
+        <h3>Middleware and next()</h3>
+
+        <p class="question">
+          What happens if you forget to call
+          <span class="inline-code">next()</span>
+          in a middleware function?
+        </p>
+
+        <p class="answer-label">Answer</p>
+
+        <p class="answer">
+          The request will <strong>hang</strong> because Express
+          cannot continue to the next middleware or route handler.
+          The browser keeps waiting for a response.
+        </p>
+
+        <pre><code>app.use((req, res, next) => {
+  console.log("Middleware executed");
+
+  next(); // Continue to the next handler
+});</code></pre>
+
+        <p class="answer">
+          A middleware function must either call
+          <span class="inline-code">next()</span> to continue
+          or send a response using
+          <span class="inline-code">res.send()</span> or
+          <span class="inline-code">res.json()</span>.
+        </p>
+      </article>
+
+      <!-- EXERCISE 2 -->
+
+      <article class="exercise">
+        <span class="exercise-number">EXERCISE 02</span>
+
+        <h3>Create a New User Route</h3>
+
+        <p class="question">
+          Write an Express route that creates a new user.
+          Return 400 if name or email is missing; otherwise,
+          return 201 with the new user object.
+        </p>
+
+        <p class="answer-label">Answer</p>
+
+        <pre><code>app.post('/api/users', (req, res) => {
+  const { name, email } = req.body;
+
+  if (!name || !email) {
+    return res.status(400).json({
+      error: 'name and email are required'
+    });
+  }
+
+  const newUser = {
+    id: Date.now(),
+    name,
+    email
+  };
+
+  users.push(newUser);
+
+  res.status(201).json(newUser);
+});</code></pre>
+
+        <p class="answer">
+          <strong>400 Bad Request:</strong> Required information
+          is missing.
+          <br>
+          <strong>201 Created:</strong> The user was successfully
+          created.
+        </p>
+      </article>
+
+      <!-- EXERCISE 3 -->
+
+      <article class="exercise">
+        <span class="exercise-number">EXERCISE 03</span>
+
+        <h3>Understanding Request Objects</h3>
+
+        <p class="question">
+          What is the difference between
+          <span class="inline-code">req.params</span>,
+          <span class="inline-code">req.query</span>, and
+          <span class="inline-code">req.body</span>?
+        </p>
+
+        <p class="answer-label">Answer</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Purpose</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>req.params</td>
+                <td>Gets values from URL path parameters.</td>
+                <td>/users/42</td>
+              </tr>
+
+              <tr>
+                <td>req.query</td>
+                <td>Gets values from URL query strings.</td>
+                <td>/users?page=2</td>
+              </tr>
+
+              <tr>
+                <td>req.body</td>
+                <td>Gets data sent in the request body.</td>
+                <td>POST JSON data</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code>// req.params
+app.get('/users/:id', (req, res) => {
+  res.json({ id: req.params.id });
+});
+
+// req.query
+app.get('/users', (req, res) => {
+  res.json({ page: req.query.page });
+});
+
+// req.body
+app.post('/users', (req, res) => {
+  res.json(req.body);
+});</code></pre>
+
+        <p class="answer">
+          Remember:
+          <strong>params = path, query = URL options,
+          body = submitted data.</strong>
+        </p>
+      </article>
+
+      <!-- EXERCISE 4 -->
+
+      <article class="exercise">
+        <span class="exercise-number">EXERCISE 04</span>
+
+        <h3>Middleware Execution Order</h3>
+
+        <p class="question">
+          Why is the order of
+          <span class="inline-code">app.use(express.json())</span>
+          important?
+        </p>
+
+        <p class="answer-label">Answer</p>
+
+        <p class="answer">
+          Express executes middleware in the order it is registered.
+          Therefore, <strong>express.json() must be placed before
+          routes that need to read req.body</strong>.
+        </p>
+
+        <p class="answer">
+          Correct order:
+        </p>
+
+        <pre><code>const express = require('express');
+const app = express();
+
+// 1. Parse incoming JSON
+app.use(express.json());
+
+// 2. Define routes
+app.post('/api/users', (req, res) => {
+  const user = req.body;
+  res.json(user);
+});</code></pre>
+
+        <p class="answer">
+          If the JSON middleware is placed after the route,
+          the route may receive an undefined
+          <span class="inline-code">req.body</span>.
+        </p>
+      </article>
+
+    </section>
+
+    <!-- QUICK REVISION -->
+
+    <section class="revision">
+      <h2>Quick Revision</h2>
+
+      <ul class="revision-list">
+        <li>
+          <strong>next():</strong>
+          Moves execution to the next middleware.
+        </li>
+
+        <li>
+          <strong>400:</strong>
+          Bad Request — missing or invalid required data.
+        </li>
+
+        <li>
+          <strong>201:</strong>
+          Created — a new resource was successfully created.
+        </li>
+
+        <li>
+          <strong>req.params:</strong>
+          Reads URL path parameters.
+        </li>
+
+        <li>
+          <strong>req.query:</strong>
+          Reads URL query string values.
+        </li>
+
+        <li>
+          <strong>req.body:</strong>
+          Reads submitted request data.
+        </li>
+
+        <li>
+          <strong>express.json():</strong>
+          Parses incoming JSON request bodies.
+        </li>
+
+        <li>
+          <strong>Middleware order:</strong>
+          Register middleware before the routes that use it.
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    WEBPRO · WEEK 15 · EXPRESS.JS & REST APIs
+  </footer>
+
+</body>
+</html>
