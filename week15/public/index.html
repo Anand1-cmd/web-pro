@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Week 15 | Express API Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #080706;
+            --second-bg-color: #100e0b;
+            --card-bg: #15120e;
+
+            --text-color: #f5f0e6;
+            --main-color: #d6ad60;
+            --gold-light: #f0d18a;
+            --gold-dark: #a67c42;
+
+            --paragraph-color: #c4beb3;
+            --border-color: rgba(214,173,96,.2);
+
+            --gold-glow: rgba(214,173,96,.15);
+            --transition: .3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Manrope", sans-serif;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: rgba(8,7,6,.92);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            color: var(--gold-light);
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--text-color);
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--paragraph-color);
+            font-family: "DM Mono", monospace;
+            font-size: 12px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #d6ad60;
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        main {
+            width: min(1150px, 86%);
+            margin: auto;
+            padding: 55px 0 80px;
+        }
+
+        .hero {
+            margin-bottom: 42px;
+        }
+
+        .eyebrow {
+            color: var(--main-color);
+            font-family: "DM Mono", monospace;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        h1 span {
+            color: var(--main-color);
+        }
+
+        .hero p {
+            color: var(--paragraph-color);
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        .section-number {
+            color: var(--gold-dark);
+            font-family: "DM Mono", monospace;
+            font-size: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: rgba(214,173,96,.55);
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .card p {
+            color: var(--paragraph-color);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        .method {
+            display: inline-block;
+            color: var(--gold-light);
+            font-family: "DM Mono", monospace;
+            font-size: 11px;
+            padding: 5px 9px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            margin-bottom: 13px;
+        }
+
+        .endpoint {
+            color: var(--paragraph-color);
+            font-family: "DM Mono", monospace;
+            font-size: 12px;
+            margin-bottom: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .btn {
+            padding: 10px 17px;
+            background: var(--main-color);
+            color: #080706;
+            border: 1px solid var(--main-color);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            box-shadow: 0 0 18px var(--gold-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold-glow);
+            color: var(--gold-light);
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: #e5a08c;
+            border-color: rgba(229,160,140,.35);
+        }
+
+        .btn-danger:hover {
+            background: rgba(229,160,140,.1);
+            color: #e5a08c;
+            border-color: #e5a08c;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold-light);
+            font-family: "DM Mono", monospace;
+            font-size: 11px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: var(--second-bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--main-color);
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 15px;
+        }
+
+        .response-card {
+            margin-top: 35px;
+            background: var(--second-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 22px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .response-header h3 {
+            font-size: 14px;
+        }
+
+        .response-status {
+            color: var(--gold-light);
+            font-family: "DM Mono", monospace;
+            font-size: 11px;
+        }
+
+        pre {
+            padding: 22px;
+            min-height: 170px;
+            max-height: 450px;
+            overflow: auto;
+            color: #e8d8b8;
+            font-family: "DM Mono", monospace;
+            font-size: 12px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .hint {
+            color: var(--paragraph-color);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--paragraph-color);
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+        }
+
+        footer span {
+            color: var(--main-color);
+        }
+
+        @media (max-width: 700px) {
+            main {
+                width: 90%;
+                padding-top: 35px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 17px 5%;
+            }
+
+            .card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">WEEK<span>15.</span></div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            EXPRESS API DASHBOARD
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="eyebrow">Web Programming / Node.js</div>
+
+            <h1>Express.js <span>API Tester</span></h1>
+
+            <p>
+                Test your Week 15 Express server from one dashboard.
+                Explore REST API routes, CRUD operations, middleware,
+                query strings and HTTP status codes.
+            </p>
+        </section>
+
+
+        <div class="section-title">
+            <h2>Basic Routes</h2>
+            <span class="section-number">01 / ROUTES</span>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <span class="method">GET</span>
+                <h3>Server Time</h3>
+                <div class="endpoint">/time</div>
+                <p>Returns the current server time in ISO format.</p>
+                <button class="btn" onclick="testRoute('/time')">
+                    Test Time
+                </button>
+            </div>
+
+            <div class="card">
+                <span class="method">GET</span>
+                <h3>Server Data</h3>
+                <div class="endpoint">/data</div>
+                <p>Returns sample course and student information.</p>
+                <button class="btn" onclick="testRoute('/data')">
+                    Get Data
+                </button>
+            </div>
+
+            <div class="card">
+                <span class="method">GET</span>
+                <h3>Health Check</h3>
+                <div class="endpoint">/health</div>
+                <p>Checks server status and uptime.</p>
+                <button class="btn" onclick="testRoute('/health')">
+                    Check Health
+                </button>
+            </div>
+
+            <div class="card">
+                <span class="method">GET</span>
+                <h3>404 Error</h3>
+                <div class="endpoint">/this-route-does-not-exist</div>
+                <p>Tests the custom 404 error handler.</p>
+                <button class="btn btn-outline"
+                    onclick="testRoute('/this-route-does-not-exist')">
+                    Test 404
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="section-title">
+            <h2>CRUD Operations</h2>
+            <span class="section-number">02 / DATABASE</span>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <span class="method">GET</span>
+                <h3>Read All Posts</h3>
+                <div class="endpoint">/api/posts</div>
+                <p>Retrieve every post stored on the server.</p>
+                <button class="btn" onclick="testRoute('/api/posts')">
+                    Get All Posts
+                </button>
+            </div>
+
+            <div class="card">
+                <span class="method">GET</span>
+                <h3>Read One Post</h3>
+                <p>Find a post using its ID.</p>
+
+                <div class="form-group">
+                    <label>POST ID</label>
+                    <input id="getPostId" type="number" value="1">
+                </div>
+
+                <button class="btn"
+                    onclick="getPost()">
+                    Find Post
+                </button>
+            </div>
+
+            <div class="card">
+                <span class="method">POST</span>
+                <h3>Create Post</h3>
+                <p>Add a new post to your server.</p>
+
+                <div class="form-group">
+                    <label>TITLE</label>
+                    <input id="postTitle" placeholder="Enter post title">
+                </div>
+
+                <div class="form-group">
+                    <label>BODY</label>
+                    <input id="postBody" placeholder="Enter post content">
+                </div>
+
+                <button class="btn" onclick="createPost()">
+                    Create Post
+                </button>
+            </div>
+
+            <div class="card">
+                <span class="method">PUT</span>
+                <h3>Update Post</h3>
+                <p>Update an existing post using its ID.</p>
+
+                <div class="form-group">
+                    <label>POST ID</label>
+                    <input id="updatePostId" type="number" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label>NEW TITLE</label>
+                    <input id="updatePostTitle" placeholder="New title">
+                </div>
+
+                <div class="form-group">
+                    <label>NEW BODY</label>
+                    <input id="updatePostBody" placeholder="New content">
+                </div>
+
+                <button class="btn" onclick="updatePost()">
+                    Update Post
+                </button>
+            </div>
+
+            <div class="card">
+                <span class="method">DELETE</span>
+                <h3>Delete Post</h3>
+                <p>Remove a post using its ID.</p>
+
+                <div class="form-group">
+                    <label>POST ID</label>
+                    <input id="deletePostId" type="number" value="1">
+                </div>
+
+                <button class="btn btn-danger" onclick="deletePost()">
+                    Delete Post
+                </button>
+            </div>
+
+        </div>
+
+        <div class="section-title">
+            <h2>User Management</h2>
+            <span class="section-number">03 / USERS</span>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <span class="method">POST</span>
+                <h3>Create User</h3>
+                <p>Exercise 2: Create a user with name and email validation.</p>
+
+                <div class="form-group">
+                    <label>NAME</label>
+                    <input id="userName" placeholder="Enter name">
+                </div>
+
+                <div class="form-group">
+                    <label>EMAIL</label>
+                    <input id="userEmail" type="email" placeholder="Enter email">
+                </div>
+
+                <button class="btn" onclick="createUser()">
+                    Create User
+                </button>
+            </div>
+
+            <div class="card">
+                <span class="method">GET</span>
+                <h3>Find User</h3>
+                <p>Exercise 3: Test route parameters using a user ID.</p>
+
+                <div class="form-group">
+                    <label>USER ID</label>
+                    <input id="userId" type="number" value="1">
+                </div>
+
+                <button class="btn" onclick="getUser()">
+                    Find User
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="section-title">
+            <h2>Query Parameters</h2>
+            <span class="section-number">04 / REQUEST DATA</span>
+        </div>
+
+        <div class="card">
+            <span class="method">GET</span>
+            <h3>Search Posts</h3>
+            <p>
+                Exercise 3: Experiment with req.query using page,
+                limit and sort.
+            </p>
+
+            <div class="grid">
+                <div class="form-group">
+                    <label>PAGE</label>
+                    <input id="page" type="number" value="1" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label>LIMIT</label>
+                    <input id="limit" type="number" value="10" min="1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>SORT BY</label>
+                <select id="sort">
+                    <option value="id">ID</option>
+                    <option value="title">Title</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="searchPosts()">
+                Search Posts
+            </button>
+        </div>
+
+        <div class="section-title">
+            <h2>Middleware & Authentication</h2>
+            <span class="section-number">05 / SECURITY</span>
+        </div>
+
+        <div class="card">
+            <span class="method">GET</span>
+            <h3>Protected Admin Route</h3>
+            <div class="endpoint">/api/admin</div>
+
+            <p>
+                Test authentication middleware.
+                Try an empty token and then the correct demo token.
+            </p>
+
+            <div class="form-group">
+                <label>AUTHORIZATION TOKEN</label>
+                <input id="token" placeholder="Bearer demo-token">
+            </div>
+
+            <div class="button-row">
+                <button class="btn btn-outline"
+                    onclick="testAdmin(false)">
+                    Test Without Token
+                </button>
+
+                <button class="btn"
+                    onclick="testAdmin(true)">
+                    Test With Token
+                </button>
+            </div>
+        </div>
+
+
+        <section class="response-card" id="response">
+            <div class="response-header">
+                <h3>API Response</h3>
+                <span class="response-status" id="responseStatus">
+                    WAITING
+                </span>
+            </div>
+
+            <pre id="output">Welcome to the Week 15 API Tester.
+
+Select any endpoint or operation above to see its response here.
+
+Your API responses will appear in JSON format.</pre>
+        </section>
+
+    </main>
+
+    <footer>
+        WEEK 15 <span>·</span> EXPRESS.JS & REST APIs
+        <br><br>
+        Web Programming · Node.js Practice
+    </footer>
+
+    <script>
+
+
+        async function request(url, method = "GET", body = null, headers = {}) {
+
+            const options = {
+                method,
+                headers: {
+                    ...headers
+                }
+            };
+
+            if (body !== null) {
+                options.headers["Content-Type"] = "application/json";
+                options.body = JSON.stringify(body);
+            }
+
+            try {
+                const response = await fetch(url, options);
+
+                const text = await response.text();
+
+                let data = null;
+
+                try {
+                    data = text ? JSON.parse(text) : null;
+                } catch {
+                    data = text;
+                }
+
+                showResponse(response.status, data);
+
+                return data;
+
+            } catch (error) {
+
+                showResponse("ERROR", {
+                    error: "Cannot connect to server",
+                    message: error.message
+                });
+
+                return null;
+            }
+        }
+        function showResponse(status, data) {
+
+            const output = document.getElementById("output");
+            const statusBox = document.getElementById("responseStatus");
+
+            statusBox.textContent = `HTTP STATUS: ${status}`;
+
+            output.textContent =
+                data === null
+                    ? "No response body."
+                    : JSON.stringify(data, null, 2);
+
+            document.getElementById("response").scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
+
+
+        function testRoute(url) {
+            return request(url);
+        }
+
+
+        function getPost() {
+            const id = document.getElementById("getPostId").value;
+            return request(`/api/posts/${encodeURIComponent(id)}`);
+        }
+
+        function createPost() {
+            const title = document.getElementById("postTitle").value;
+            const body = document.getElementById("postBody").value;
+
+            return request("/api/posts", "POST", {
+                title,
+                body
+            });
+        }
+
+        function updatePost() {
+            const id = document.getElementById("updatePostId").value;
+            const title = document.getElementById("updatePostTitle").value;
+            const body = document.getElementById("updatePostBody").value;
+
+            return request(`/api/posts/${encodeURIComponent(id)}`, "PUT", {
+                title,
+                body
+            });
+        }
+
+        function deletePost() {
+            const id = document.getElementById("deletePostId").value;
+
+            return request(`/api/posts/${encodeURIComponent(id)}`, "DELETE");
+        }
+
+        function createUser() {
+            const name = document.getElementById("userName").value;
+            const email = document.getElementById("userEmail").value;
+
+            return request("/api/users", "POST", {
+                name,
+                email
+            });
+        }
+
+        function getUser() {
+            const id = document.getElementById("userId").value;
+
+            return request(`/api/users/${encodeURIComponent(id)}`);
+        }
+
+        function searchPosts() {
+            const page = document.getElementById("page").value;
+            const limit = document.getElementById("limit").value;
+            const sort = document.getElementById("sort").value;
+
+            const params = new URLSearchParams({
+                page,
+                limit,
+                sort
+            });
+
+            return request(`/api/search?${params.toString()}`);
+        }
+
+        function testAdmin(withToken) {
+
+            const headers = {};
+
+            if (withToken) {
+                headers["Authorization"] =
+                    document.getElementById("token").value;
+            }
+
+            return request("/api/admin", "GET", null, headers);
+        }
+
+    </script>
+
+</body>
+</html>
